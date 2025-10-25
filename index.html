@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Document</title>
+</head>
+<body>
+      <script>
+      let playGame;
+      do {
+        const questions = [
+          {
+            quiz: "How many colors are in a rainbow?",
+            answer: "7",
+          },
+          {
+            quiz: "which country won the 2023 Men's world cup?",
+            answer: "Argentina",
+          },
+          {
+            quiz: "In what continent is Nigeria?",
+            answer: "Africa",
+          },
+          {
+            quiz: "Is Japan the same as China.. True or False?",
+            answer: "False",
+          },
+          {
+            quiz: "After Genesys Upskill what skill package is next?",
+            answer: "Learnable",
+          },
+          {
+            quiz: "Sum up this (4+4)*2 ",
+            answer: "32",
+          },
+        ];
+        let score = 0;
+        const allQuestions = questions.length;
+
+        for (let i = 0; i < questions.length; i++) {
+          let userAnswer = prompt(questions[i].quiz);
+          console.log("you answered: " + userAnswer);
+          if (
+            userAnswer.toLowerCase() === questions[i].answer.toLowerCase()
+          ) {
+            score++;
+            console.log("correct");
+          } else {
+            console.log(
+              "wrong! The correct answer is: " + questions[i].answer
+            );
+          }
+        }
+        console.log("Quiz Complete!");
+        console.log("You scored: " + score + " out of " + allQuestions);
+        playGame = prompt("Do you want to play again? (yes/no)");
+      } while (playGame === "yes");
+    </script>
+
+</body>
+</html>
